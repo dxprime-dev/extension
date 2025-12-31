@@ -1,0 +1,9 @@
+1. Extract ZIP file
+2. Buka chrome://extensions
+3. Aktifkan Developer Mode
+4. Load unpacked
+5. Pilih Folder yang telah di Extract
+6. Pin extensions
+7. Buka extensions 
+8. Login menggunakan username & password yang telah diberikan
+9. enjoyy!!!

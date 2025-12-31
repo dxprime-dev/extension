@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DX</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="jquery.js" defer></script>
+  <script src="app.js" defer></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+    body{
+      padding:20px;width:540px;min-height:100vh;
+      background:linear-gradient(135deg,#00c6ff,#0072ff);
+      display:flex;flex-direction:column;align-items:center;
+    }
+    .container{
+      width:100%;max-width:580px;padding:30px;border-radius:20px;
+      background:rgba(255,255,255,.1);backdrop-filter:blur(10px);
+      box-shadow:0 8px 32px rgba(0,0,0,.1);
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .gradient-text{
+      font-size:24px;font-weight:700;text-align:center;margin-bottom:5px;
+      letter-spacing:1px;background:linear-gradient(45deg,#0055de,#0d1532);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .subtitle{font-size:12px;color:#fff8;text-align:center;margin-bottom:25px}
+    .form-control{
+      width:100%;padding:15px;margin-bottom:15px;border:none;border-radius:12px;
+      background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);font-size:14px;
+    }
+    .form-control:focus{box-shadow:0 2px 15px rgba(0,0,0,.2);transform:translateY(-2px)}
+    .btn{
+      width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;
+      font-weight:600;cursor:pointer;text-transform:uppercase;
+      background:linear-gradient(45deg,#00c6ff,#0072ff);color:#fff;
+      box-shadow:0 4px 15px rgba(0,0,0,.2);transition:.3s;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,114,255,.5)}
+    #contact{display:block;text-align:center;color:#fff8;font-size:11px;margin-top:10px}
+    #contact:hover{color:#fff;text-decoration:underline}
+    .spinner{
+      width:40px;height:40px;border:4px solid #fff3;border-top:4px solid #fff;
+      border-radius:50%;animation:spin 1s linear infinite;margin:20px auto;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    #list{display:flex;flex-wrap:wrap;gap:10px;width:100%;margin-top:20px}
+    .logout-btn{color:#f66;font-size:12px;cursor:pointer}
+    .logout-btn:hover{color:#f44;text-decoration:underline}
+    #alert{text-align:center;font-size:12px;color:#f66;margin-top:5px}
+    .pulse{animation:pulse 2s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,198,255,.4)}70%{box-shadow:0 0 0 10px rgba(0,198,255,0)}100%{box-shadow:0 0 0 0 rgba(0,198,255,0)}}
+  </style>
+</head>
+<body>
+  <div class="container">
+      <div class="gradient-text pulse">DxPrime Extension</div>
+      <div class="subtitle">Akses semua web premium dengan 1 akun!</div>
+    <div id="auth">
+      <input id="username" class="form-control" placeholder="Email" required>
+      <input id="password" class="form-control" type="password" placeholder="Nomor HP" required>
+      <button id="loginButton" class="btn pulse">Login</button>
+      <a id="contact" href="#">Belum punya akun? Hubungi saya</a>
+      <div id="alert"></div>
+    </div>
+    <div id="loading" style="display:none"><div class="spinner"></div></div>
+    <div id="list" style="display:none"></div>
+    <div id="divLogout" style="display:none;text-align:center;margin-top:20px">
+      <span class="logout-btn" onclick="logout()">Logout</span>
+    </div>
+  </div>
+</body>
+</html>
