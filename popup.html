@@ -1,71 +1,529 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <title>DX</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DxPrime</title>
   <link rel="stylesheet" href="style.css">
   <script src="jquery.js" defer></script>
   <script src="app.js" defer></script>
   <style>
-    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-    body{
-      padding:20px;width:540px;min-height:100vh;
-      background:linear-gradient(135deg,#00c6ff,#0072ff);
-      display:flex;flex-direction:column;align-items:center;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
     }
-    .container{
-      width:100%;max-width:580px;padding:30px;border-radius:20px;
-      background:rgba(255,255,255,.1);backdrop-filter:blur(10px);
-      box-shadow:0 8px 32px rgba(0,0,0,.1);
-      border:1px solid rgba(255,255,255,.2);
+
+    body {
+      width: 420px;
+      min-height: 560px;
+      background: #ffffff;
+      color: #1e293b;
+      overflow-x: hidden;
     }
-    .gradient-text{
-      font-size:24px;font-weight:700;text-align:center;margin-bottom:5px;
-      letter-spacing:1px;background:linear-gradient(45deg,#0055de,#0d1532);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+
+    .app-container {
+      padding: 24px;
     }
-    .subtitle{font-size:12px;color:#fff8;text-align:center;margin-bottom:25px}
-    .form-control{
-      width:100%;padding:15px;margin-bottom:15px;border:none;border-radius:12px;
-      background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.1);font-size:14px;
+
+    .header {
+      margin-bottom: 12px;
     }
-    .form-control:focus{box-shadow:0 2px 15px rgba(0,0,0,.2);transform:translateY(-2px)}
-    .btn{
-      width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;
-      font-weight:600;cursor:pointer;text-transform:uppercase;
-      background:linear-gradient(45deg,#00c6ff,#0072ff);color:#fff;
-      box-shadow:0 4px 15px rgba(0,0,0,.2);transition:.3s;
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
-    .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,114,255,.5)}
-    #contact{display:block;text-align:center;color:#fff8;font-size:11px;margin-top:10px}
-    #contact:hover{color:#fff;text-decoration:underline}
-    .spinner{
-      width:40px;height:40px;border:4px solid #fff3;border-top:4px solid #fff;
-      border-radius:50%;animation:spin 1s linear infinite;margin:20px auto;
+
+    .header-link {
+      text-decoration: none;
+      display: inline-block;
     }
-    @keyframes spin{to{transform:rotate(360deg)}}
-    #list{display:flex;flex-wrap:wrap;gap:10px;width:100%;margin-top:20px}
-    .logout-btn{color:#f66;font-size:12px;cursor:pointer}
-    .logout-btn:hover{color:#f44;text-decoration:underline}
-    #alert{text-align:center;font-size:12px;color:#f66;margin-top:5px}
-    .pulse{animation:pulse 2s infinite}
-    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,198,255,.4)}70%{box-shadow:0 0 0 10px rgba(0,198,255,0)}100%{box-shadow:0 0 0 0 rgba(0,198,255,0)}}
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .header-link:hover .logo-section {
+      transform: scale(1.03);
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: white;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .app-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      letter-spacing: -0.2px;
+    }
+
+    .app-subtitle {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .website-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 10px;
+      background: #eff6ff;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .website-link:hover {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .website-link::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .auth-section {
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      color: #1e293b;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    .input-field::placeholder {
+      color: #94a3b8;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .contact-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #2563eb;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-link:hover {
+      color: #3b82f6;
+      text-decoration: underline;
+    }
+
+    .alert-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      color: #dc2626;
+      font-size: 13px;
+      text-align: center;
+      display: none;
+    }
+
+    .loading-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 3px solid #dbeafe;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .loading-text {
+      margin-top: 16px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .categories-section,
+    .websites-section {
+      animation: fadeInUp 0.4s ease-out;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: none;
+      color: #2563eb;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: #eff6ff;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .search-container {
+      margin-bottom: 20px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .category-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .category-card:hover {
+      transform: translateY(-3px);
+      border-color: #2563eb;
+      background: #f8fafc;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+    }
+
+    .category-icon-wrapper {
+      width: 44px;
+      height: 44px;
+      background: #f8fafc;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .category-icon {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .category-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .category-count {
+      font-size: 10px;
+      color: #64748b;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      color: #1e293b;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 14px center;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      background-color: #ffffff;
+    }
+
+    .websites-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .website-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .website-card:hover {
+      transform: translateY(-3px);
+      border-color: #2563eb;
+      background: #f8fafc;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+    }
+
+    .website-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #f1f5f9;
+    }
+
+    .website-name {
+      font-size: 10px;
+      color: #475569;
+      text-align: center;
+      line-height: 1.3;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      font-weight: 500;
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .footer-link {
+      font-size: 12px;
+      color: #64748b;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+      color: #475569;
+    }
+
+    .logout-btn {
+      color: #dc2626;
+    }
+
+    .logout-btn:hover {
+      color: #b91c1c;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #64748b;
+    }
+
+    .empty-state-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-      <div class="gradient-text pulse">DxPrime Extension</div>
-      <div class="subtitle">Akses semua web premium dengan 1 akun!</div>
-    <div id="auth">
-      <input id="username" class="form-control" placeholder="Email" required>
-      <input id="password" class="form-control" type="password" placeholder="Nomor HP" required>
-      <button id="loginButton" class="btn pulse">Login</button>
-      <a id="contact" href="#">Belum punya akun? Hubungi saya</a>
-      <div id="alert"></div>
+  <div class="app-container">
+    <div class="header">
+      <div class="header-top">
+        <a href="https://dxprime.id" target="_blank" class="header-link">
+          <div class="logo-section">
+            <div class="logo-icon">D</div>
+            <div class="app-title">DxPrime Extension</div>
+          </div>
+        </a>
+        <a href="https://dxprime.id" target="_blank" class="website-link">
+          https://dxprime.id
+        </a>
+      </div>
+      <div class="app-subtitle">Akses semua web premium tanpa batas, join member sekarang!</div>
     </div>
-    <div id="loading" style="display:none"><div class="spinner"></div></div>
-    <div id="list" style="display:none"></div>
-    <div id="divLogout" style="display:none;text-align:center;margin-top:20px">
-      <span class="logout-btn" onclick="logout()">Logout</span>
+
+    <div id="auth" class="auth-section">
+      <div class="input-group">
+        <label class="input-label">Email</label>
+        <input id="username" class="input-field" placeholder="Masukkan email Anda" required>
+      </div>
+      <div class="input-group">
+        <label class="input-label">Nomor HP</label>
+        <input id="password" class="input-field" type="password" placeholder="Masukkan nomor HP" required>
+      </div>
+      <button id="loginButton" class="btn-primary">Masuk</button>
+      <a id="contact" class="contact-link" href="#">Belum punya akun? Hubungi saya</a>
+      <div id="alert" class="alert-box"></div>
+    </div>
+
+    <div id="loading" class="loading-section" style="display: none;">
+      <div class="spinner"></div>
+      <div class="loading-text">Mohon tunggu...</div>
+    </div>
+
+    <div id="categories" class="categories-section" style="display: none;">
+      <div class="section-header">
+        <div class="section-title">Pilih Kategori</div>
+      </div>
+      <div class="search-container">
+        <input id="searchCategory" class="search-input" placeholder="Cari kategori...">
+      </div>
+      <div id="categoryList" class="categories-grid"></div>
+    </div>
+
+    <div id="websites" class="websites-section" style="display: none;">
+      <div class="section-header">
+        <button id="backBtn" class="back-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Kembali
+        </button>
+        <div id="categoryTitle" class="section-title"></div>
+      </div>
+      <div class="search-container">
+        <input id="searchWebsite" class="search-input" placeholder="Cari website...">
+      </div>
+      <div id="list" class="websites-grid"></div>
+    </div>
+
+    <div id="footer" class="footer" style="display: none;">
+      <span id="logoutBtn" class="footer-link logout-btn">Keluar</span>
     </div>
   </div>
 </body>
